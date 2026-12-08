@@ -224,11 +224,12 @@ export class SmoothlyInputSelect implements Input, Editable, Clearable, Componen
 		event.stopPropagation()
 		const item = event.detail.item
 		if (this.multiple) {
-			const duplicate = this.selected.find(selected => selected == item || selected.value === item.value)
+			const selected = this.selected.filter(selected => selected.isConnected)
+			const duplicate = selected.find(selected => selected == item || selected.value === item.value)
 			if (item.selected && duplicate) {
 				duplicate != item && (item.selected = false)
 			} else {
-				this.selected = item.selected ? [...this.selected, item] : this.selected.filter(item => item.selected)
+				this.selected = item.selected ? [...selected, item] : selected.filter(item => item.selected)
 			}
 		} else if (item.selected || !this.items.some(e => e.selected)) {
 			this.selected[0] && (this.selected[0].hidden = this.selected[0].selected = false)
