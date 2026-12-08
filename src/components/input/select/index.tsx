@@ -259,6 +259,7 @@ export class SmoothlyInputSelect implements Input, Editable, Clearable, Componen
 		this.display = this.selected.map(option => {
 			const clone = option.cloneNode(true) as HTMLElement
 			clone.querySelectorAll("smoothly-icon").forEach(icon => {
+				icon.replaceChildren()
 				const style = (icon as HTMLElement).style
 				style.display = "inline-flex"
 				style.verticalAlign = "middle"
