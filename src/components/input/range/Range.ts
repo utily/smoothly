@@ -18,6 +18,18 @@ export namespace Range {
 			? { start: Math.min(clamped, current.end), end: current.end }
 			: { start: current.start, end: Math.max(clamped, current.start) }
 	}
+	export function follow(
+		value: Value | undefined,
+		part: "start" | "end",
+		bound: number,
+		previous: number
+	): Value | undefined {
+		return !is(value) || (part == "start" ? value.start > previous : value.end < previous)
+			? value
+			: part == "start"
+				? { start: bound, end: Math.max(value.end, bound) }
+				: { start: Math.min(value.start, bound), end: bound }
+	}
 	export function normalize(value: Value | undefined, step: number | undefined): Value | undefined {
 		return is(value)
 			? { start: round(value.start, step), end: round(value.end, step) }
@@ -32,6 +44,6 @@ export namespace Range {
 		return is(value) ? typeof value.start == "number" && typeof value.end == "number" : typeof value == "number"
 	}
 	export function percent(value: number, min: number, max: number): number {
-		return max == min ? 0 : ((value - min) / (max - min)) * 100
+		return max == min ? 0 : clamp(((value - min) / (max - min)) * 100, 0, 100)
 	}
 }

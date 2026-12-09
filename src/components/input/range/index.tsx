@@ -87,6 +87,19 @@ export class SmoothlyInputRange implements Input, Clearable, Editable, Component
 	nameChange(_: string | undefined, oldName: string | undefined) {
 		Input.formRename(this, oldName)
 	}
+	@Watch("min")
+	minChange(min: number, oldMin: number) {
+		this.boundChange("start", min, oldMin)
+	}
+	@Watch("max")
+	maxChange(max: number, oldMax: number) {
+		this.boundChange("end", max, oldMax)
+	}
+	private boundChange(part: "start" | "end", bound: number, oldBound: number) {
+		this.initialValue = Range.follow(this.initialValue, part, bound, oldBound)
+		const value = Range.follow(this.value, part, bound, oldBound)
+		!Range.equals(value, this.value) && (this.value = value)
+	}
 	@Method()
 	async register() {
 		Input.formAdd(this)
