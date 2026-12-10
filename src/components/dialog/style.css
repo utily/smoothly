@@ -61,17 +61,21 @@
 	--c: calc(var(--r) * sqrt(2));
 }
 :host > section > div.content {
-	border-shape: polygon(round var(--r), 
-	0 var(--r), var(--c) calc(var(--c) * 2),
-	calc(var(--c) *2) var(--c), var(--c) 0,
-	100% 0, 100% 100%, 0 100%);
+	border-shape: polygon(round var(--r),
+		0 0,
+		calc(100% - var(--c)) 0,
+		calc(100% - var(--c) * 2) var(--c),
+		calc(100% - var(--c)) calc(var(--c) * 2),
+		100% var(--c),
+		100% 100%,
+		0 100%);
 	/* outline: 7px solid red; */
 }
 :host > section > * > smoothly-trigger {
 	position: absolute;
-	display: none;
-	right: calc(-1 * var(--close));
-	top: calc(-1 * var(--close));
+	/* display: none; */
+	right: calc(var(--close));
+	top: calc(var(--close));
 	z-index: 1;
 	border-color: transparent;
 }
