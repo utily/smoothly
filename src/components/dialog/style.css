@@ -58,7 +58,7 @@
 	--close: 1.75rem;
 	--gap: 0.25rem;
 	--r: calc(var(--close) / 2 + var(--gap));
-	--c: calc(var(--r) + sqrt(2));
+	--c: calc(var(--r) * sqrt(2));
 }
 :host > section > div.content {
 	border-shape: polygon(round var(--r), 
